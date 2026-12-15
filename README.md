@@ -1,66 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Buku Data Ketenagakerjaan Provinsi Lampung
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web statis berbasis **React + Vite** untuk menyajikan informasi, grafik, peta interaktif, dan tabel data ketenagakerjaan Provinsi Lampung (kompilasi Dinas Tenaga Kerja Provinsi Lampung) tahun 2022 - 2024.
 
-## About Laravel
+Sumber : BUKU TENAGA KERJA PROVINSI LAMPUNG 2025
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi yang Digunakan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Frontend:** React 19, Vite 5, Tailwind CSS v4
+- **Visualisasi Data:** Chart.js (`react-chartjs-2`), Leaflet (`react-leaflet`)
+- **Ikon:** `react-icons`
+- **Kualitas Kode & Testing:** ESLint, Vitest, React Testing Library (`jsdom`)
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+- **Navigasi Terstruktur:** Menu bab dan sub-bab dimuat dinamis dari `public/data/navigation.json`.
+- **Grafik & Stat Card:** Visualisasi bar, line, pie, doughnut, dan radar yang responsif di desktop maupun mobile.
+- **Peta Interaktif Lampung:** Peta choropleth per kabupaten/kota menggunakan data GeoJSON (`public/data/Kabupaten-Kota (Provinsi Lampung).geojson`).
+- **Ekspor ke PDF:** Menggunakan dialog cetak browser (`window.print()`) dengan tata letak `@media print` A4 *landscape* agar tabel lebar dan panjang tercetak utuh multi-halaman.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Struktur Proyek
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```text
+├── .github/workflows/
+│   └── ci.yml              # Pipeline CI (lint, test, build)
+├── public/
+│   └── data/               # Data JSON statis & GeoJSON Provinsi Lampung
+├── src/
+│   ├── components/         # Sidebar, ContentPanel, ChartPage, LampungMap, DataTable, StatCard
+│   ├── data/               # Konfigurasi peta & grafik per kategori
+│   ├── hooks/              # Custom hook useFetchJson
+│   ├── pages/              # Halaman pengantar (Kata Pengantar, Visi Misi, Tujuan & Sasaran)
+│   ├── test/               # Unit/component test & validasi integritas JSON
+│   ├── utils/              # Registrasi Chart.js
+│   ├── App.jsx
+│   ├── index.css           # Tailwind CSS & aturan @media print
+│   └── main.jsx
+├── eslint.config.js
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Menjalankan Secara Lokal
 
-## Laravel Sponsors
+Pastikan Node.js (disarankan v20+) sudah terpasang:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+# Instal dependensi
+npm install
 
-### Premium Partners
+# Jalankan server development
+npm run dev
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+# Build produksi (output ke folder dist/)
+npm run build
 
-## Contributing
+# Pratinjau hasil build produksi
+npm run preview
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Lint & Testing
 
-## Code of Conduct
+```bash
+# Cek kualitas kode dengan ESLint
+npm run lint
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Jalankan test (validasi JSON & komponen UI)
+npm test
+```
 
-## Security Vulnerabilities
+## Deploy (Vercel / Static Hosting)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Proyek ini adalah *static site* murni tanpa backend:
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
