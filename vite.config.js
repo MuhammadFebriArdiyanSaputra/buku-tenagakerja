@@ -1,18 +1,15 @@
 import { defineConfig } from "vite";
-import laravel from "laravel-vite-plugin";
-import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-    plugins: [
-        laravel({
-            input: ["resources/css/app.css", "resources/js/app.jsx"],
-            refresh: true,
-        }),
-        react(),
-        tailwindcss(),
-    ],
+    plugins: [react(), tailwindcss()],
     build: {
-        outDir: "dist", // pastikan ini ada dan bernama 'dist'
+        outDir: "dist",
+    },
+    test: {
+        environment: "jsdom",
+        setupFiles: "./src/test/setup.js",
+        globals: true,
     },
 });
